@@ -1,0 +1,12 @@
+# Dependencias de Node
+**/node_modules/
+
+# Archivos de entorno y credenciales 
+**/.env
+**/.env.local
+
+# Archivos del sistema y logs
+*.log
+.DS_Store
+dist/
+build/
