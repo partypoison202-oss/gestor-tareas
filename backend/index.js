@@ -2,40 +2,41 @@ import express from 'express';
 import cors from 'cors';
 import cookieParser from 'cookie-parser';
 import dotenv from 'dotenv';
+import { connectDB } from './config/db.js';
+import authRoutes from './routes/authRoutes.js';
 
 dotenv.config();
 
 const app = express();
 const PORT = process.env.PORT || 5000;
 
-// 1. Configuración de CORS con Strict Credentials (OWASP)
-const allowedOrigins = [
-  'http://localhost:5173', // Tu frontend local de Vite
-  'https://tu-app-frontend.vercel.app' // Tu futura URL de Vercel
-];
+// Conectar a la Base de Datos
+connectDB();
 
+// Configuración de CORS
+const allowedOrigins = ['http://localhost:5173']; // Agregar url de vercel
 app.use(cors({
   origin: function (origin, callback) {
-    // Permitir peticiones sin origen (como Postman o peticiones del mismo servidor)
     if (!origin) return callback(null, true);
     if (allowedOrigins.indexOf(origin) !== -1) {
       callback(null, true);
     } else {
-      callback(new Error('Bloqueado por políticas de CORS (N3x Security)'));
+      callback(new Error('Bloqueado por CORS'));
     }
   },
-  credentials: true // OBLIGATORIO: Permite el intercambio de cookies entre dominios
+  credentials: true // Permite procesar cookies
 }));
 
-// 2. Middlewares básicos
 app.use(express.json());
 app.use(cookieParser());
 
-// 3. Ruta de prueba
+// Vincular Rutas de Autenticación
+app.use('/api/auth', authRoutes);
+
 app.get('/api/ping', (req, res) => {
   res.json({ message: 'Conexión exitosa y segura', status: 'online' });
 });
 
 app.listen(PORT, () => {
-  console.log(`🚀 Servidor seguro corriendo en http://localhost:${PORT}`);
+  console.log(`servidor corriendo`);
 });
