@@ -3,6 +3,9 @@ import axios from 'axios';
 import { Link, useNavigate } from 'react-router-dom'; 
 import { AuthContext } from './AuthContext'; 
 
+// Detectamos la URL base. Vercel usará la variable de entorno, local usará localhost
+const API_URL = import.meta.env.VITE_API_URL || 'https://gestor-tareas-y0yz.onrender.com';
+
 function Login() {
   const { loginGlobal } = useContext(AuthContext); 
   const navigate = useNavigate(); 
@@ -19,7 +22,8 @@ function Login() {
     setMensaje({ texto: '', tipo: '' });
 
     try {
-      const respuesta = await axios.post('http://localhost:5000/api/auth/login', formData, {
+      // Usamos API_URL en lugar de la dirección fija
+      const respuesta = await axios.post(`${API_URL}/api/auth/login`, formData, {
         withCredentials: true 
       });
       

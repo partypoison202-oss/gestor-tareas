@@ -1,6 +1,8 @@
 import { useState, useEffect } from 'react';
 import axios from 'axios';
 
+const API_URL = import.meta.env.VITE_API_URL || 'https://gestor-tareas-y0yz.onrender.com';
+
 function CrearTarea({ alAgregarExitoso }) {
   const [pestana, setPestana] = useState('manual');
   const [formData, setFormData] = useState({ nombre: '', descripcion: '', asignadoA: '' });
@@ -12,7 +14,8 @@ function CrearTarea({ alAgregarExitoso }) {
   useEffect(() => {
     const obtenerUsuarios = async () => {
       try {
-        const res = await axios.get('http://localhost:5000/api/auth/usuarios');
+        // Usamos API_URL en lugar de localhost
+        const res = await axios.get(`${API_URL}/api/auth/usuarios`);
         setUsuariosSistema(res.data);
       } catch (err) {
         console.error('Error al cargar usuarios:', err);
@@ -26,7 +29,8 @@ function CrearTarea({ alAgregarExitoso }) {
     if (!formData.nombre.trim()) return;
 
     try {
-      await axios.post('http://localhost:5000/api/tareas', formData, { withCredentials: true });
+      // Usamos API_URL en lugar de localhost
+      await axios.post(`${API_URL}/api/tareas`, formData, { withCredentials: true });
       setMensaje({ texto: 'Tarea guardada y asignada con éxito', tipo: 'exito' });
       setFormData({ nombre: '', descripcion: '', asignadoA: '' });
       if (alAgregarExitoso) alAgregarExitoso();
@@ -45,12 +49,11 @@ function CrearTarea({ alAgregarExitoso }) {
     }
 
     try {
-
       const jsonParseado = JSON.parse(jsonRaw);
-      
       const tareasAEnviar = Array.isArray(jsonParseado) ? jsonParseado : [jsonParseado];
 
-      await axios.post('http://localhost:5000/api/tareas/masivo', { tareas: tareasAEnviar }, { withCredentials: true });
+      // Usamos API_URL en lugar de localhost
+      await axios.post(`${API_URL}/api/tareas/masivo`, { tareas: tareasAEnviar }, { withCredentials: true });
 
       setMensaje({ texto: `¡Éxito! Se registraron ${tareasAEnviar.length} tareas correctamente.`, tipo: 'exito' });
       setJsonRaw(''); 
@@ -68,6 +71,7 @@ function CrearTarea({ alAgregarExitoso }) {
   };
 
   return (
+    // ... (El resto de tu JSX se mantiene igual)
     <div className="bg-vintage-card p-8 rounded-3xl shadow-xl border border-vintage-acento/10 max-w-2xl mx-auto">
       <div className="flex gap-4 border-b border-vintage-borde mb-6">
         <button 

@@ -2,6 +2,8 @@ import { useState } from 'react';
 import axios from 'axios';
 import { Link } from 'react-router-dom';
 
+const API_URL = import.meta.env.VITE_API_URL || 'https://gestor-tareas-y0yz.onrender.com';
+
 function Registro() {
   const [formData, setFormData] = useState({ name: '', email: '', password: '' });
   const [mensaje, setMensaje] = useState({ texto: '', tipo: '' });
@@ -15,7 +17,8 @@ function Registro() {
     setMensaje({ texto: '', tipo: '' });
 
     try {
-      const respuesta = await axios.post('http://localhost:5000/api/auth/register', formData);
+      // Usamos API_URL en lugar de la dirección fija
+      const respuesta = await axios.post(`${API_URL}/api/auth/register`, formData);
       setMensaje({ texto: respuesta.data.message, tipo: 'exito' });
       setFormData({ name: '', email: '', password: '' });
     } catch (error) {
