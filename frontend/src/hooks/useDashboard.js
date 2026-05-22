@@ -2,6 +2,9 @@ import { useState, useEffect, useContext } from 'react';
 import { AuthContext } from '../AuthContext'; 
 import axios from 'axios';
 
+// Detectamos la URL base
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+
 export function useDashboard() {
   const { usuario, logoutGlobal } = useContext(AuthContext);
   const [tareas, setTareas] = useState([]);
@@ -10,7 +13,8 @@ export function useDashboard() {
 
   const obtenerTareas = async () => {
     try {
-      const respuesta = await axios.get('http://localhost:5000/api/tareas', { withCredentials: true });
+      // Usamos API_URL
+      const respuesta = await axios.get(`${API_URL}/api/tareas`, { withCredentials: true });
       setTareas(respuesta.data);
       setCargandoTareas(false);
     } catch (error) {
@@ -25,7 +29,8 @@ export function useDashboard() {
 
   const toggleTarea = async (id, estadoActual) => {
     try {
-      const respuesta = await axios.put(`http://localhost:5000/api/tareas/${id}`, 
+      // Usamos API_URL
+      const respuesta = await axios.put(`${API_URL}/api/tareas/${id}`, 
         { completada: !estadoActual }, { withCredentials: true }
       );
       setTareas(tareas.map(t => t._id === id ? respuesta.data : t));
@@ -38,7 +43,8 @@ export function useDashboard() {
     e.stopPropagation();
     if (!window.confirm('¿Eliminar esta tarea?')) return;
     try {
-      await axios.delete(`http://localhost:5000/api/tareas/${id}`, { withCredentials: true });
+      // Usamos API_URL
+      await axios.delete(`${API_URL}/api/tareas/${id}`, { withCredentials: true });
       setTareas(tareas.filter(t => t._id !== id));
     } catch (error) {
       console.error(error);
