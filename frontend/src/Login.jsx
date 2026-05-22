@@ -1,8 +1,12 @@
-import { useState } from 'react';
+import { useState, useContext } from 'react'; 
 import axios from 'axios';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom'; 
+import { AuthContext } from './AuthContext'; 
 
 function Login() {
+  const { loginGlobal } = useContext(AuthContext); 
+  const navigate = useNavigate(); 
+
   const [formData, setFormData] = useState({ email: '', password: '' });
   const [mensaje, setMensaje] = useState({ texto: '', tipo: '' });
 
@@ -15,12 +19,18 @@ function Login() {
     setMensaje({ texto: '', tipo: '' });
 
     try {
-      // Importante: withCredentials permite que Axios guarde la cookie HttpOnly
       const respuesta = await axios.post('http://localhost:5000/api/auth/login', formData, {
         withCredentials: true 
       });
+      
       setMensaje({ texto: '¡Inicio de sesión exitoso!', tipo: 'exito' });
-      // Aquí más adelante redireccionaremos al Dashboard
+      
+      loginGlobal(respuesta.data.user); 
+
+      setTimeout(() => {
+        navigate('/dashboard');
+      }, 1000);
+
     } catch (error) {
       const errorMsg = error.response?.data?.error || 'Credenciales incorrectas';
       setMensaje({ texto: errorMsg, tipo: 'error' });
@@ -28,15 +38,16 @@ function Login() {
   };
 
   return (
-    <div className="flex items-center justify-center min-h-screen bg-[#F5F5DC] px-4 font-serif">
-      <div className="w-full max-w-md p-10 space-y-8 bg-[#FAF9F6] rounded-3xl shadow-2xl border border-[#8B4513]/10">
-        <h2 className="text-4xl font-light text-center text-[#4E342E] tracking-tight">
-          Iniciar <span className="font-bold text-[#8B4513]">Sesión</span>
+    <div className="flex items-center justify-center min-h-screen bg-vintage-bg px-4 font-serif">
+      <div className="w-full max-w-md p-10 space-y-8 bg-vintage-card rounded-3xl shadow-2xl border border-vintage-acento/10">
+        <h2 className="text-4xl font-light text-center text-vintage-cafe tracking-tight">
+          Iniciar <span className="font-bold text-vintage-acento">Sesión</span>
         </h2>
         
+        {/* Alertas globales de feedback */}
         {mensaje.texto && (
           <div className={`p-4 rounded-xl text-sm text-center font-medium ${
-            mensaje.tipo === 'exito' ? 'bg-[#8B4513]/10 text-[#8B4513] border border-[#8B4513]/20' : 'bg-rose-50 text-rose-700 border border-rose-200'
+            mensaje.tipo === 'exito' ? 'bg-vintage-acento/10 text-vintage-acento border border-vintage-acento/20' : 'bg-rose-50 text-rose-700 border border-rose-200'
           }`}>
             {mensaje.texto}
           </div>
@@ -44,22 +55,41 @@ function Login() {
 
         <form onSubmit={handleSubmit} className="space-y-5">
           <div>
-            <label className="block text-sm font-semibold text-[#5D4037] mb-2">Correo electrónico</label>
-            <input type="email" name="email" value={formData.email} onChange={handleChange} required
-              className="w-full px-5 py-3 bg-white border border-[#D7CCC8] rounded-2xl text-[#3E2723] placeholder-[#A1887F] focus:outline-none focus:ring-2 focus:ring-[#8B4513]/30 focus:border-[#8B4513] transition-all" placeholder="ejemplo@correo.com" />
+            <label className="block text-sm font-semibold text-vintage-textoMuted mb-2">Correo electrónico</label>
+            <input 
+              type="email" 
+              name="email" 
+              value={formData.email} 
+              onChange={handleChange} 
+              required
+              className="w-full px-5 py-3 bg-white border border-vintage-borde rounded-2xl text-vintage-cafe placeholder-vintage-borde/90 focus:outline-none focus:ring-2 focus:ring-vintage-acento/30 focus:border-vintage-acento transition-all shadow-sm" 
+              placeholder="ejemplo@correo.com" 
+            />
           </div>
+          
           <div>
-            <label className="block text-sm font-semibold text-[#5D4037] mb-2">Contraseña</label>
-            <input type="password" name="password" value={formData.password} onChange={handleChange} required
-              className="w-full px-5 py-3 bg-white border border-[#D7CCC8] rounded-2xl text-[#3E2723] placeholder-[#A1887F] focus:outline-none focus:ring-2 focus:ring-[#8B4513]/30 focus:border-[#8B4513] transition-all" placeholder="••••••••" />
+            <label className="block text-sm font-semibold text-vintage-textoMuted mb-2">Contraseña</label>
+            <input 
+              type="password" 
+              name="password" 
+              value={formData.password} 
+              onChange={handleChange} 
+              required
+              className="w-full px-5 py-3 bg-white border border-vintage-borde rounded-2xl text-vintage-cafe placeholder-vintage-borde/90 focus:outline-none focus:ring-2 focus:ring-vintage-acento/30 focus:border-vintage-acento transition-all shadow-sm" 
+              placeholder="••••••••" 
+            />
           </div>
-          <button type="submit"
-            className="w-full py-4 px-6 bg-[#8B4513] hover:bg-[#622B14] active:scale-[0.97] text-[#F5F5DC] font-bold rounded-2xl shadow-xl shadow-[#8B4513]/20 transition-all duration-200 mt-4">
-            Iniciar sesión
+          
+          <button 
+            type="submit"
+            className="w-full py-4 px-6 bg-vintage-acento hover:bg-vintage-acento/90 active:scale-[0.97] text-vintage-bg font-bold rounded-2xl shadow-xl shadow-vintage-acento/20 transition-all duration-200 mt-4"
+          >
+            Entrar al gestor
           </button>
         </form>
-        <p className="text-center text-sm text-[#5D4037]">
-            ¿No tienes cuenta? <Link to="/registro" className="text-[#8B4513] font-bold hover:underline">Regístrate aquí</Link>
+        
+        <p className="text-center text-sm text-vintage-textoMuted">
+          ¿No tienes cuenta? <Link to="/registro" className="text-vintage-acento font-bold hover:underline">Regístrate aquí</Link>
         </p>
       </div>
     </div>

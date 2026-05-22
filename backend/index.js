@@ -4,6 +4,7 @@ import cookieParser from 'cookie-parser';
 import dotenv from 'dotenv';
 import { connectDB } from './config/db.js';
 import authRoutes from './routes/authRoutes.js';
+import tareaRoutes from './routes/tareaRoutes.js'; // <-- 1. Importamos las nuevas rutas de tareas
 
 dotenv.config();
 
@@ -30,8 +31,9 @@ app.use(cors({
 app.use(express.json());
 app.use(cookieParser());
 
-// Vincular Rutas de Autenticación
+// Vincular Rutas
 app.use('/api/auth', authRoutes);
+app.use('/api/tareas', tareaRoutes); // <-- 2. Registramos el endpoint /api/tareas
 
 app.get('/api/ping', (req, res) => {
   res.json({ message: 'Conexión exitosa y segura', status: 'online' });

@@ -1,1 +1,10 @@
 @import "tailwindcss";
+
+@theme {
+  --color-vintage-bg: #F5F5DC;
+  --color-vintage-card: #FAF9F6;
+  --color-vintage-cafe: #3E2723;
+  --color-vintage-acento: #8B4513;
+  --color-vintage-borde: #D7CCC8;
+  --color-vintage-textoMuted: #5D4037;
+}
